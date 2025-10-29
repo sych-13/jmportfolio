@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Quote Generator</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 300% 300%;
+    animation: gradientShift 10s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating orbs for depth */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.6;
+    animation: float 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-40px); }
+  }
+
+  .orb1 { width: 180px; height: 180px; background: #00c6ff; top: 10%; left: 15%; animation-delay: 0s; }
+  .orb2 { width: 250px; height: 250px; background: #ff7e5f; bottom: 15%; right: 10%; animation-delay: 3s; }
+  .orb3 { width: 120px; height: 120px; background: #7b4397; bottom: 25%; left: 30%; animation-delay: 6s; }
+
+  .box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 25px 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 320px;
+    z-index: 2;
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.4em;
+    letter-spacing: 1px;
+  }
+
+  p {
+    font-size: 1.1em;
+    min-height: 50px;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 174, 255, 0.6);
+  }
+</style>
+</head>
+<body>
+  <!-- Glowing floating orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="box">
+    <h2>💬 Random Quote</h2>
+    <p id="quote">Click below to get inspired!</p>
+    <button onclick="generateQuote()">New Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "Believe in yourself!",
+      "Dream big and dare to fail.",
+      "Every moment is a fresh beginning.",
+      "Don’t watch the clock; do what it does. Keep going.",
+      "The harder you work, the luckier you get.",
+      "Success is not final; failure is not fatal: it’s the courage to continue that counts.",
+      "Act as if what you do makes a difference. It does.",
+      "Stay hungry. Stay foolish."
+    ];
+
+    function generateQuote() {
+      const random = Math.floor(Math.random() * quotes.length);
+      document.getElementById('quote').textContent = quotes[random];
+    }
+  </script>
+</body>
+</html>
